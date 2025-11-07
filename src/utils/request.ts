@@ -76,7 +76,7 @@ service.interceptors.response.use(function (response) {
     // useToast().error(error, {
     //   position: 'top'
     // })
-    window.$message.error(error)
+    window.$message.error(error.message)
     return Promise.reject(error);
   });
 

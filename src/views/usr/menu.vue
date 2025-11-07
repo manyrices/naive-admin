@@ -1,81 +1,82 @@
 <template>
-  <n-space vertical style="max-width: 1000px">
-    <n-button v-auth="'/menu/add'" size="small" type="info" @click="openModal()">
-      <template #icon>
-        <Icon icon="material-symbols:add" />
-      </template>
-      新增菜单
-    </n-button>
-    <n-data-table remote children-key="menuTree" :single-line="false" :columns="columns" :data="data" :loading="loading"
-      :row-key="(row: menuInfo) => row.id" />
-  </n-space>
-
-  <n-modal v-model:show="showModal" :mask-closable="false">
-    <n-card :title="model.id ? '编辑菜单' : '新增菜单'" style="width: 600px" :segmented="{
-      content: true,
-      footer: 'soft',
-    }">
-      <n-form ref="formRef" :model="model" :rules="rules" label-placement="left" label-width="auto">
-        <n-form-item label="菜单名称" path="name">
-          <n-input v-model:value="model.name" placeholder="请输入菜单名称"></n-input>
-        </n-form-item>
-        <n-form-item label="菜单编号" path="code">
-          <n-input v-model:value="model.code" placeholder="请输入菜单编号"></n-input>
-        </n-form-item>
-        <n-form-item label="资源地址" path="url">
-          <n-input v-model:value="model.url" placeholder="请输入资源地址"></n-input>
-        </n-form-item>
-        <n-form-item label="组件" path="component">
-          <n-input v-model:value="model.component" placeholder="请输入组件路径"></n-input>
-        </n-form-item>
-        <n-form-item label="序号" path="ordinal">
-          <n-input-number v-model:value="model.ordinal" placeholder="请输入菜单序号"></n-input-number>
-        </n-form-item>
-        <n-form-item label="图标" path="icon">
-          <n-popover :show="showPopover" trigger="manual" style="max-height: 300px">
-            <template #trigger>
-              <n-input @click="showPopover = !showPopover" type="text" readonly v-model:value="model.icon" placeholder="请选择图标"></n-input>
-            </template>
-            <iconSelect @selected="(icon: string) => (model.icon = icon) && (showPopover = false)" />
-          </n-popover>
-        </n-form-item>
-        <n-form-item label="父节点" path="pCode">
-          <n-tree-select placeholder="请选择父节点/顶级节点不用选择" key-field="id" label-field="name" children-field="menuTree"
-            :options="data" v-model:value="model.pCode" />
-        </n-form-item>
-        <n-form-item label="类型" path="isMenu">
-          <n-radio-group v-model:value="model.isMenu">
-            <n-radio :value="true">菜单</n-radio>
-            <n-radio :value="false">按钮</n-radio>
-          </n-radio-group>
-        </n-form-item>
-        <n-form-item label="是否启用" path="status">
-          <n-radio-group v-model:value="model.status">
-            <n-radio :value="1">启用</n-radio>
-            <n-radio :value="0">禁用</n-radio>
-          </n-radio-group>
-        </n-form-item>
-        <n-form-item label="已有组件" path="isOpen">
-          <n-radio-group v-model:value="model.isOpen">
-            <n-radio :value="true">是</n-radio>
-            <n-radio :value="false">否</n-radio>
-          </n-radio-group>
-        </n-form-item>
-        <n-form-item label="隐藏菜单" path="hidden">
-          <n-radio-group v-model:value="model.hidden">
-            <n-radio :value="true">是</n-radio>
-            <n-radio :value="false">否</n-radio>
-          </n-radio-group>
-        </n-form-item>
-      </n-form>
-      <template #action>
-        <n-space>
-          <n-button @click="showModal = false">取消</n-button>
-          <n-button type="info" :loading="loading" @click="submit">提交</n-button>
-        </n-space>
-      </template>
-    </n-card>
-  </n-modal>
+  <div>
+    <n-space vertical style="max-width: 1000px">
+      <n-button v-auth="'/menu/add'" size="small" type="info" @click="openModal()">
+        <template #icon>
+          <Icon icon="material-symbols:add" />
+        </template>
+        新增菜单
+      </n-button>
+      <n-data-table remote children-key="menuTree" :single-line="false" :columns="columns" :data="data" :loading="loading"
+        :row-key="(row: menuInfo) => row.id" />
+    </n-space>
+    <n-modal v-model:show="showModal" :mask-closable="false">
+      <n-card :title="model.id ? '编辑菜单' : '新增菜单'" style="width: 600px" :segmented="{
+        content: true,
+        footer: 'soft',
+      }">
+        <n-form ref="formRef" :model="model" :rules="rules" label-placement="left" label-width="auto">
+          <n-form-item label="菜单名称" path="name">
+            <n-input v-model:value="model.name" placeholder="请输入菜单名称"></n-input>
+          </n-form-item>
+          <n-form-item label="菜单编号" path="code">
+            <n-input v-model:value="model.code" placeholder="请输入菜单编号"></n-input>
+          </n-form-item>
+          <n-form-item label="资源地址" path="url">
+            <n-input v-model:value="model.url" placeholder="请输入资源地址"></n-input>
+          </n-form-item>
+          <n-form-item label="组件" path="component">
+            <n-input v-model:value="model.component" placeholder="请输入组件路径"></n-input>
+          </n-form-item>
+          <n-form-item label="序号" path="ordinal">
+            <n-input-number v-model:value="model.ordinal" placeholder="请输入菜单序号"></n-input-number>
+          </n-form-item>
+          <n-form-item label="图标" path="icon">
+            <n-popover :show="showPopover" trigger="manual" style="max-height: 300px">
+              <template #trigger>
+                <n-input @click="showPopover = !showPopover" type="text" readonly v-model:value="model.icon" placeholder="请选择图标"></n-input>
+              </template>
+              <iconSelect @selected="(icon: string) => (model.icon = icon) && (showPopover = false)" />
+            </n-popover>
+          </n-form-item>
+          <n-form-item label="父节点" path="pCode">
+            <n-tree-select placeholder="请选择父节点/顶级节点不用选择" key-field="id" label-field="name" children-field="menuTree"
+              :options="data" v-model:value="model.pCode" />
+          </n-form-item>
+          <n-form-item label="类型" path="isMenu">
+            <n-radio-group v-model:value="model.isMenu">
+              <n-radio :value="true">菜单</n-radio>
+              <n-radio :value="false">按钮</n-radio>
+            </n-radio-group>
+          </n-form-item>
+          <n-form-item label="是否启用" path="status">
+            <n-radio-group v-model:value="model.status">
+              <n-radio :value="1">启用</n-radio>
+              <n-radio :value="0">禁用</n-radio>
+            </n-radio-group>
+          </n-form-item>
+          <n-form-item label="已有组件" path="isOpen">
+            <n-radio-group v-model:value="model.isOpen">
+              <n-radio :value="true">是</n-radio>
+              <n-radio :value="false">否</n-radio>
+            </n-radio-group>
+          </n-form-item>
+          <n-form-item label="隐藏菜单" path="hidden">
+            <n-radio-group v-model:value="model.hidden">
+              <n-radio :value="true">是</n-radio>
+              <n-radio :value="false">否</n-radio>
+            </n-radio-group>
+          </n-form-item>
+        </n-form>
+        <template #action>
+          <n-space>
+            <n-button @click="showModal = false">取消</n-button>
+            <n-button type="info" :loading="loading" @click="submit">提交</n-button>
+          </n-space>
+        </template>
+      </n-card>
+    </n-modal>
+  </div>
 </template>
 
 <script lang="ts" setup>

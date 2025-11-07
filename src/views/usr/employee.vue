@@ -1,98 +1,100 @@
 <template>
-  <n-space vertical>
-    <n-space>
-      <n-input type="text" placeholder="部门名称" v-model:value="pagination.dept" clearable></n-input>
-      <n-input type="text" placeholder="职位名称" v-model:value="pagination.post" clearable></n-input>
-      <n-input type="text" placeholder="用户名称" v-model:value="pagination.name" clearable></n-input>
-      <n-button type="success" @click="search">
-        <template #icon>
-          <Icon icon="material-symbols:search" />
-        </template>
-        搜索
-      </n-button>
-    </n-space>
-    <n-button v-auth="'/employee/add'" size="small" type="info" :loading="loading" @click="openModal()">
-      <template #icon>
-        <Icon icon="material-symbols:add" />
-      </template>
-      新增职员
-    </n-button>
-    <n-data-table remote :single-line="false" :columns="columns" :data="tableData" :loading="tableLoading"
-      :row-key="(row: employeeInfo) => row.id" :pagination="pagination" />
-  </n-space>
-  <n-modal v-model:show="showModal" :mask-closable="false">
-    <div :style="`padding:10px;background-color:${useThemeVars().value.baseColor};`">
+  <div>
+    <n-space vertical>
       <n-space>
-        <n-card v-if="!model.id" hoverable style="min-height: 696px; width: 200px" title="请选择新用户:" :segmented="{
-          content: true,
-        }">
-          <n-menu :on-update:value="(key: number) => model.userId = key" key-field="id" label-field="name"
-            :options="newEmpList" style="width: 100%" />
-        </n-card>
-        <n-card :bordered="false" style="width: 500px" :title="model.id ? '编辑职员' : undefined" :segmented="{
-          content: !!model.id,
-        }">
-          <n-form :disabled="model.userId === 0" ref="formRef" :model="model" :rules="rules" label-placement="left"
-            label-width="auto">
-            <n-form-item label="所属公司" path="companyId">
-              <n-tree-select placeholder="请选择所属公司" key-field="id" label-field="name" children-field="items"
-                :options="companyData" clearable v-model:value="model.companyId"
-                @update:value="(value: number) => handlerTreeSelect(value, 'company')" />
-            </n-form-item>
-            <n-form-item label="所属部门" path="deptId">
-              <n-tree-select placeholder="请选择所属部门" key-field="id" label-field="fullName" children-field="items"
-                :options="deptData" clearable v-model:value="model.deptId"
-                @update:value="(value: number) => handlerTreeSelect(value, 'dept')" />
-            </n-form-item>
-            <n-form-item label="职位" path="postId">
-              <n-tree-select placeholder="请选择所属部门" key-field="id" label-field="fullName" children-field="items"
-                :options="postData" clearable v-model:value="model.postId" />
-            </n-form-item>
-            <n-form-item label="职位类型" path="roleId">
-              <n-select value-field="id" label-field="name" v-model:value="model.roleId" :options="empRolesData"
-                placeholder="请选择职位类型" />
-            </n-form-item>
-            <n-form-item label="工号" path="jobNumber">
-              <n-input v-model:value="model.jobNumber" type="text" placeholder="请输入工号" />
-            </n-form-item>
-            <n-form-item label="试用期" path="trialPeriod">
-              <n-input-number :min="0" v-model:value="model.trialPeriod" placeholder="请输入试用期" />
-            </n-form-item>
-            <n-form-item label="入职日期" path="dateJoined">
-              <n-date-picker v-model:formatted-value="model.dateJoined" value-format="yyyy-MM-dd" type="date"
-                placeholder="请选择入职日期" />
-            </n-form-item>
-            <n-form-item label="离职日期" path="dataLeft">
-              <n-date-picker :disabled="model.jobStatus !== jobStatusEnum.dismissed"
-                v-model:formatted-value="model.dateLeft" value-format="yyyy-MM-dd" type="date" placeholder="请选择离职日期" />
-            </n-form-item>
-            <n-form-item label="就职状态" path="jobStatus">
-              <n-radio-group v-model:value="model.jobStatus" name="radiogroup">
-                <n-space>
-                  <n-radio :value="jobStatusEnum.probation">试用期</n-radio>
-                  <n-radio :value="jobStatusEnum.staff">正式员工</n-radio>
-                  <n-radio :value="jobStatusEnum.resigned">离职</n-radio>
-                  <n-radio :value="jobStatusEnum.dismissed">辞退</n-radio>
-                </n-space>
-              </n-radio-group>
-            </n-form-item>
-            <n-form-item label="是否启用" path="status">
-              <n-radio-group v-model:value="model.status">
-                <n-radio :value="employeeStatusEnum.enable">启用</n-radio>
-                <n-radio :value="employeeStatusEnum.disable">禁用</n-radio>
-              </n-radio-group>
-            </n-form-item>
-          </n-form>
-          <template #action>
-            <n-space>
-              <n-button @click="showModal = false">取消</n-button>
-              <n-button type="info" :loading="loading" @click="submit">提交</n-button>
-            </n-space>
+        <n-input type="text" placeholder="部门名称" v-model:value="pagination.dept" clearable></n-input>
+        <n-input type="text" placeholder="职位名称" v-model:value="pagination.post" clearable></n-input>
+        <n-input type="text" placeholder="用户名称" v-model:value="pagination.name" clearable></n-input>
+        <n-button type="success" @click="search">
+          <template #icon>
+            <Icon icon="material-symbols:search" />
           </template>
-        </n-card>
+          搜索
+        </n-button>
       </n-space>
-    </div>
-  </n-modal>
+      <n-button v-auth="'/employee/add'" size="small" type="info" :loading="loading" @click="openModal()">
+        <template #icon>
+          <Icon icon="material-symbols:add" />
+        </template>
+        新增职员
+      </n-button>
+      <n-data-table remote :single-line="false" :columns="columns" :data="tableData" :loading="tableLoading"
+        :row-key="(row: employeeInfo) => row.id" :pagination="pagination" />
+    </n-space>
+    <n-modal v-model:show="showModal" :mask-closable="false">
+      <div :style="`padding:10px;background-color:${useThemeVars().value.baseColor};`">
+        <n-space>
+          <n-card v-if="!model.id" hoverable style="min-height: 696px; width: 200px" title="请选择新用户:" :segmented="{
+            content: true,
+          }">
+            <n-menu :on-update:value="(key: number) => model.userId = key" key-field="id" label-field="name"
+              :options="newEmpList" style="width: 100%" />
+          </n-card>
+          <n-card :bordered="false" style="width: 500px" :title="model.id ? '编辑职员' : undefined" :segmented="{
+            content: !!model.id,
+          }">
+            <n-form :disabled="model.userId === 0" ref="formRef" :model="model" :rules="rules" label-placement="left"
+              label-width="auto">
+              <n-form-item label="所属公司" path="companyId">
+                <n-tree-select placeholder="请选择所属公司" key-field="id" label-field="name" children-field="items"
+                  :options="companyData" clearable v-model:value="model.companyId"
+                  @update:value="(value: number) => handlerTreeSelect(value, 'company')" />
+              </n-form-item>
+              <n-form-item label="所属部门" path="deptId">
+                <n-tree-select placeholder="请选择所属部门" key-field="id" label-field="fullName" children-field="items"
+                  :options="deptData" clearable v-model:value="model.deptId"
+                  @update:value="(value: number) => handlerTreeSelect(value, 'dept')" />
+              </n-form-item>
+              <n-form-item label="职位" path="postId">
+                <n-tree-select placeholder="请选择所属部门" key-field="id" label-field="fullName" children-field="items"
+                  :options="postData" clearable v-model:value="model.postId" />
+              </n-form-item>
+              <n-form-item label="职位类型" path="roleId">
+                <n-select value-field="id" label-field="name" v-model:value="model.roleId" :options="empRolesData"
+                  placeholder="请选择职位类型" />
+              </n-form-item>
+              <n-form-item label="工号" path="jobNumber">
+                <n-input v-model:value="model.jobNumber" type="text" placeholder="请输入工号" />
+              </n-form-item>
+              <n-form-item label="试用期" path="trialPeriod">
+                <n-input-number :min="0" v-model:value="model.trialPeriod" placeholder="请输入试用期" />
+              </n-form-item>
+              <n-form-item label="入职日期" path="dateJoined">
+                <n-date-picker v-model:formatted-value="model.dateJoined" value-format="yyyy-MM-dd" type="date"
+                  placeholder="请选择入职日期" />
+              </n-form-item>
+              <n-form-item label="离职日期" path="dataLeft">
+                <n-date-picker :disabled="model.jobStatus !== jobStatusEnum.dismissed"
+                  v-model:formatted-value="model.dateLeft" value-format="yyyy-MM-dd" type="date" placeholder="请选择离职日期" />
+              </n-form-item>
+              <n-form-item label="就职状态" path="jobStatus">
+                <n-radio-group v-model:value="model.jobStatus" name="radiogroup">
+                  <n-space>
+                    <n-radio :value="jobStatusEnum.probation">试用期</n-radio>
+                    <n-radio :value="jobStatusEnum.staff">正式员工</n-radio>
+                    <n-radio :value="jobStatusEnum.resigned">离职</n-radio>
+                    <n-radio :value="jobStatusEnum.dismissed">辞退</n-radio>
+                  </n-space>
+                </n-radio-group>
+              </n-form-item>
+              <n-form-item label="是否启用" path="status">
+                <n-radio-group v-model:value="model.status">
+                  <n-radio :value="employeeStatusEnum.enable">启用</n-radio>
+                  <n-radio :value="employeeStatusEnum.disable">禁用</n-radio>
+                </n-radio-group>
+              </n-form-item>
+            </n-form>
+            <template #action>
+              <n-space>
+                <n-button @click="showModal = false">取消</n-button>
+                <n-button type="info" :loading="loading" @click="submit">提交</n-button>
+              </n-space>
+            </template>
+          </n-card>
+        </n-space>
+      </div>
+    </n-modal>
+  </div>
 </template>
 
 <script lang="ts" setup>

@@ -1,33 +1,35 @@
 <template>
-    <n-modal v-model:show="showModal" :mask-closable="false">
-        <n-card title="Naive Admin" embedded style="max-width: 500px;">
-            <n-form ref="formRef" :model="formValue" :rules="rules" label-width="auto">
-                <n-form-item label="账号" path="loginID">
-                    <n-input placeholder="账号" v-model:value="formValue.loginID">
-                        <template #prefix>
-                            <n-icon>
-                                <Icon icon="mdi-light:home" />
-                            </n-icon>
-                        </template>
-                    </n-input>
-                </n-form-item>
-                <n-form-item label="密码" path="password">
-                    <n-input type="password" show-password-on="mousedown" placeholder="密码"
-                        v-model:value="formValue.password">
-                        <template #prefix>
-                            <n-icon>
-                                <Icon icon="mdi:lock-outline" />
-                            </n-icon>
-                        </template>
-                    </n-input>
-                </n-form-item>
-                <div class="tips">登录遇到问题？请联系管理员处理。</div>
-                <n-button :loading="loading" type="primary" attr-type="submit" block @click="submit">
-                    登 录
-                </n-button>
-            </n-form>
-        </n-card>
-    </n-modal>
+    <div>
+        <n-modal v-model:show="showModal" :mask-closable="false">
+            <n-card title="Naive Admin" embedded style="max-width: 500px;">
+                <n-form ref="formRef" :model="formValue" :rules="rules" label-width="auto">
+                    <n-form-item label="账号" path="loginID">
+                        <n-input placeholder="账号" v-model:value="formValue.loginID">
+                            <template #prefix>
+                                <n-icon>
+                                    <Icon icon="mdi-light:home" />
+                                </n-icon>
+                            </template>
+                        </n-input>
+                    </n-form-item>
+                    <n-form-item label="密码" path="password">
+                        <n-input type="password" show-password-on="mousedown" placeholder="密码"
+                            v-model:value="formValue.password">
+                            <template #prefix>
+                                <n-icon>
+                                    <Icon icon="mdi:lock-outline" />
+                                </n-icon>
+                            </template>
+                        </n-input>
+                    </n-form-item>
+                    <div class="tips">登录遇到问题？请联系管理员处理。</div>
+                    <n-button :loading="loading" type="primary" attr-type="submit" block @click="submit">
+                        登 录
+                    </n-button>
+                </n-form>
+            </n-card>
+        </n-modal>
+    </div>
 </template>
 
 <script setup lang="ts">

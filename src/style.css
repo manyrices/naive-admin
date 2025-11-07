@@ -3,3 +3,18 @@ body {
   padding: 0;
   /* box-sizing: border-box; */
 }
+/* 页面切换动画
+------------------------------- */
+.slide-right-enter-active,
+.slide-right-leave-active{
+	/* will-change: transform; */
+	transition: all 0.3s ease;
+}
+.slide-right-enter-from {
+	opacity: 0;
+	transform: translateX(-20px);
+}
+.slide-right-leave-to {
+	opacity: 0;
+	transform: translateX(20px);
+}

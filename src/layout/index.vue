@@ -11,7 +11,7 @@
                     {
                         label: '修改密码',
                         key: 'changepwd',
-                        icon:  ()=> h(Icon, { icon: 'mdi:password-reset'})
+                        icon: () => h(Icon, { icon: 'mdi:password-reset' })
                     }, {
                         type: 'divider',
                         key: 'd1'
@@ -19,7 +19,7 @@
                     {
                         label: '退出登录',
                         key: 'logout',
-                        icon:  ()=> h(Icon, { icon: 'mdi:sign-out'})
+                        icon: () => h(Icon, { icon: 'mdi:sign-out' })
                     }
                 ]" @select="handleSelect">
                     <n-button type="success" text v-show="collapsed ? false : true">{{ useApp.name }}</n-button>
@@ -40,9 +40,11 @@
             </n-layout-header>
             <n-layout-content style="padding: 10px;">
                 <router-view v-slot="{ Component }">
-                    <keep-alive :exclude="whiteList" :include="Array.from(useApp.cachePages)">
-                        <component :is="Component" />
-                    </keep-alive>
+                    <Transition name='slide-right' mode="out-in">
+                        <keep-alive :exclude="whiteList" :include="Array.from(useApp.cachePages)">
+                            <component :is="Component" />
+                        </keep-alive>
+                    </Transition>
                 </router-view>
             </n-layout-content>
             <n-layout-footer position="absolute">成府路</n-layout-footer>
@@ -104,4 +106,5 @@ const handleSelect = (key: string | number) => {
         flex-shrink: 0;
     }
 }
+
 </style>

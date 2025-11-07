@@ -1,75 +1,77 @@
 <template>
-  <n-space>
-    <n-spin :show="companyLoading">
-      <n-card hoverable style="min-height: 500px" title="请选择公司:" :segmented="{
-        content: true,
-      }">
-        <n-space vertical>
-          <n-input v-model:value="companyPattern" placeholder="搜索" />
-          <n-tree block-line :pattern="companyPattern" :data="companyData" key-field="id" label-field="name"
-            children-field="items" :node-props="handlerCompany" />
-        </n-space>
+  <div>
+    <n-space>
+      <n-spin :show="companyLoading">
+        <n-card hoverable style="min-height: 500px" title="请选择公司:" :segmented="{
+          content: true,
+        }">
+          <n-space vertical>
+            <n-input v-model:value="companyPattern" placeholder="搜索" />
+            <n-tree block-line :pattern="companyPattern" :data="companyData" key-field="id" label-field="name"
+              children-field="items" :node-props="handlerCompany" />
+          </n-space>
+        </n-card>
+      </n-spin>
+      <n-spin :show="deptLoading">
+        <n-card hoverable style="min-height: 500px" title="请选择部门:" :segmented="{
+          content: true,
+        }">
+          <n-space vertical>
+            <n-input v-model:value="deptPattern" placeholder="搜索" />
+            <n-tree block-line :show-irrelevant-nodes="true" :pattern="deptPattern" :data="deptData" key-field="id"
+              label-field="fullName" children-field="items" :node-props="handlerDept" />
+          </n-space>
+        </n-card>
+      </n-spin>
+      <n-data-table remote children-key="items" :single-line="false" :columns="columns" :data="postData"
+        :loading="postLoading" :row-key="(row: postInfo) => row.id" />
+    </n-space>
+    <n-modal v-model:show="postModal" :mask-closable="false">
+      <n-card :title="postmodalTitle" style="width: 600px" :segmented="{ content: true }">
+        <n-form ref="postformref" :model="postForm" :rules="postRules" label-placement="left" label-width="auto">
+          <n-form-item label="职位名称" path="fullName">
+            <n-input placeholder="请输入请输入职位名称" v-model:value="postForm.fullName"></n-input>
+          </n-form-item>
+          <n-form-item label="所属公司" path="companyId">
+            <n-tree-select placeholder="请选择所属公司" key-field="id" label-field="name" children-field="items"
+              :options="companyData" clearable v-model:value="postForm.companyId" @update:value="handleFormCompany" />
+          </n-form-item>
+          <n-form-item label="所属部门" path="deptId">
+            <n-tree-select placeholder="请选择所属部门" key-field="id" label-field="fullName" children-field="items"
+              :options="formDeptOptions" clearable v-model:value="postForm.deptId" />
+          </n-form-item>
+          <n-form-item label="是否启用" path="status">
+            <n-radio-group v-model:value="postForm.status">
+              <n-radio :value="1">启用</n-radio>
+              <n-radio :value="0">禁用</n-radio>
+            </n-radio-group>
+          </n-form-item>
+          <n-form-item label="备注" path="tips">
+            <n-input type="textarea" placeholder="备注" v-model:value="postForm.tips"></n-input>
+          </n-form-item>
+        </n-form>
+        <template #action>
+          <n-space>
+            <n-button @click="postModal = false">取消</n-button>
+            <n-button type="info" :loading="btnLoading" @click="postSubmit">提交</n-button>
+          </n-space>
+        </template>
       </n-card>
-    </n-spin>
-    <n-spin :show="deptLoading">
-      <n-card hoverable style="min-height: 500px" title="请选择部门:" :segmented="{
-        content: true,
-      }">
-        <n-space vertical>
-          <n-input v-model:value="deptPattern" placeholder="搜索" />
-          <n-tree block-line :show-irrelevant-nodes="true" :pattern="deptPattern" :data="deptData" key-field="id"
-            label-field="fullName" children-field="items" :node-props="handlerDept" />
-        </n-space>
+    </n-modal>
+    <n-modal v-model:show="permissionModal" :mask-closable="false">
+      <n-card title="菜单权限操作" style="width: 600px" :segmented="{ content: true }">
+        <n-tree cascade checkable :data="menuData" check-strategy="all" :default-checked-keys="permissionData"
+          :render-label="renderPrefix" key-field="id" label-field="name" children-field="menuTree"
+          :on-update:checked-keys="getChangePermission" />
+        <template #action>
+          <n-space>
+            <n-button @click="permissionModal = false">取消</n-button>
+            <n-button type="info" :loading="btnLoading" @click="postMenuSubmit">提交</n-button>
+          </n-space>
+        </template>
       </n-card>
-    </n-spin>
-    <n-data-table remote children-key="items" :single-line="false" :columns="columns" :data="postData"
-      :loading="postLoading" :row-key="(row: postInfo) => row.id" />
-  </n-space>
-  <n-modal v-model:show="postModal" :mask-closable="false">
-    <n-card :title="postmodalTitle" style="width: 600px" :segmented="{ content: true }">
-      <n-form ref="postformref" :model="postForm" :rules="postRules" label-placement="left" label-width="auto">
-        <n-form-item label="职位名称" path="fullName">
-          <n-input placeholder="请输入请输入职位名称" v-model:value="postForm.fullName"></n-input>
-        </n-form-item>
-        <n-form-item label="所属公司" path="companyId">
-          <n-tree-select placeholder="请选择所属公司" key-field="id" label-field="name" children-field="items"
-            :options="companyData" clearable v-model:value="postForm.companyId" @update:value="handleFormCompany" />
-        </n-form-item>
-        <n-form-item label="所属部门" path="deptId">
-          <n-tree-select placeholder="请选择所属部门" key-field="id" label-field="fullName" children-field="items"
-            :options="formDeptOptions" clearable v-model:value="postForm.deptId" />
-        </n-form-item>
-        <n-form-item label="是否启用" path="status">
-          <n-radio-group v-model:value="postForm.status">
-            <n-radio :value="1">启用</n-radio>
-            <n-radio :value="0">禁用</n-radio>
-          </n-radio-group>
-        </n-form-item>
-        <n-form-item label="备注" path="tips">
-          <n-input type="textarea" placeholder="备注" v-model:value="postForm.tips"></n-input>
-        </n-form-item>
-      </n-form>
-      <template #action>
-        <n-space>
-          <n-button @click="postModal = false">取消</n-button>
-          <n-button type="info" :loading="btnLoading" @click="postSubmit">提交</n-button>
-        </n-space>
-      </template>
-    </n-card>
-  </n-modal>
-  <n-modal v-model:show="permissionModal" :mask-closable="false">
-    <n-card title="菜单权限操作" style="width: 600px" :segmented="{ content: true }">
-      <n-tree cascade checkable :data="menuData" check-strategy="all" :default-checked-keys="permissionData"
-        :render-label="renderPrefix" key-field="id" label-field="name" children-field="menuTree"
-        :on-update:checked-keys="getChangePermission" />
-      <template #action>
-        <n-space>
-          <n-button @click="permissionModal = false">取消</n-button>
-          <n-button type="info" :loading="btnLoading" @click="postMenuSubmit">提交</n-button>
-        </n-space>
-      </template>
-    </n-card>
-  </n-modal>
+    </n-modal>
+  </div>
 </template>
 
 <script lang="ts" setup>

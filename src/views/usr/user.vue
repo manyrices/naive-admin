@@ -1,62 +1,64 @@
 <template>
-  <n-space vertical style="width: 1200px">
-    <n-button v-auth="'/user/add'" size="small" type="info" @click="openModal()">
-      <template #icon>
-        <Icon icon="material-symbols:add" />
-      </template>
-      新增用户
-    </n-button>
-    <n-data-table remote :single-line="false" :columns="columns" :data="data" :loading="loading"
-      :row-key="(row: userInfo) => row.id" :pagination="pagination" />
-  </n-space>
-  <n-modal v-model:show="modal" :mask-closable="false">
-    <n-card :title="model.id ? '编辑用户' : '新增用户'" style="width: 600px" :segmented="{ content: true }">
-      <template #header-extra>
-        <n-button v-if="model.id" size="small" strong secondary type="warning" @click="resetPwd" :loading="loading">
-          <template #icon>
-            <Icon icon="mdi:password-reset" />
-          </template>
-          重置密码
-        </n-button>
-      </template>
-      <n-form ref="formRef" :model="model" :rules="rules" label-placement="left" label-width="auto">
-        <n-form-item label="账号" path="phone">
-          <n-input v-model:value="model.phone" disabled placeholder=" "></n-input>
-        </n-form-item>
-        <n-form-item label="姓名" path="name">
-          <n-input v-model:value="model.name" placeholder="请输入姓名"></n-input>
-        </n-form-item>
-        <n-form-item label="电话号码" path="phone">
-          <n-input v-model:value="model.phone" placeholder="请输入电话号码"></n-input>
-        </n-form-item>
-        <n-form-item label="性别" path="sex">
-          <n-radio-group v-model:value="model.sex">
-            <n-radio value="男">男</n-radio>
-            <n-radio value="女">女</n-radio>
-          </n-radio-group>
-        </n-form-item>
-        <n-form-item label="邮箱" path="email">
-          <n-input v-model:value="model.email" placeholder="请输入邮箱"></n-input>
-        </n-form-item>
-        <n-form-item label="生日" path="birthday">
-          <n-date-picker v-model:formatted-value="model.birthday" value-format="yyyy-MM-dd" type="date"
-            placeholder="请选择日期" />
-        </n-form-item>
-        <n-form-item label="是否启用" path="status">
-          <n-radio-group v-model:value="model.status">
-            <n-radio :value="1">启用</n-radio>
-            <n-radio :value="0">禁用</n-radio>
-          </n-radio-group>
-        </n-form-item>
-      </n-form>
-      <template #action>
-        <n-space>
-          <n-button @click="modal = false">取消</n-button>
-          <n-button type="info" :loading="loading" @click="submit">提交</n-button>
-        </n-space>
-      </template>
-    </n-card>
-  </n-modal>
+  <div>
+    <n-space vertical style="width: auto">
+      <n-button v-auth="'/user/add'" size="small" type="info" @click="openModal()">
+        <template #icon>
+          <Icon icon="material-symbols:add" />
+        </template>
+        新增用户
+      </n-button>
+      <n-data-table remote :single-line="false" :columns="columns" :data="data" :loading="loading"
+        :row-key="(row: userInfo) => row.id" :pagination="pagination" />
+    </n-space>
+    <n-modal v-model:show="modal" :mask-closable="false">
+      <n-card :title="model.id ? '编辑用户' : '新增用户'" style="width: 600px" :segmented="{ content: true }">
+        <template #header-extra>
+          <n-button v-if="model.id" size="small" strong secondary type="warning" @click="resetPwd" :loading="loading">
+            <template #icon>
+              <Icon icon="mdi:password-reset" />
+            </template>
+            重置密码
+          </n-button>
+        </template>
+        <n-form ref="formRef" :model="model" :rules="rules" label-placement="left" label-width="auto">
+          <n-form-item label="账号" path="phone">
+            <n-input v-model:value="model.phone" disabled placeholder=" "></n-input>
+          </n-form-item>
+          <n-form-item label="姓名" path="name">
+            <n-input v-model:value="model.name" placeholder="请输入姓名"></n-input>
+          </n-form-item>
+          <n-form-item label="电话号码" path="phone">
+            <n-input v-model:value="model.phone" placeholder="请输入电话号码"></n-input>
+          </n-form-item>
+          <n-form-item label="性别" path="sex">
+            <n-radio-group v-model:value="model.sex">
+              <n-radio value="男">男</n-radio>
+              <n-radio value="女">女</n-radio>
+            </n-radio-group>
+          </n-form-item>
+          <n-form-item label="邮箱" path="email">
+            <n-input v-model:value="model.email" placeholder="请输入邮箱"></n-input>
+          </n-form-item>
+          <n-form-item label="生日" path="birthday">
+            <n-date-picker v-model:formatted-value="model.birthday" value-format="yyyy-MM-dd" type="date"
+              placeholder="请选择日期" />
+          </n-form-item>
+          <n-form-item label="是否启用" path="status">
+            <n-radio-group v-model:value="model.status">
+              <n-radio :value="1">启用</n-radio>
+              <n-radio :value="0">禁用</n-radio>
+            </n-radio-group>
+          </n-form-item>
+        </n-form>
+        <template #action>
+          <n-space>
+            <n-button @click="modal = false">取消</n-button>
+            <n-button type="info" :loading="loading" @click="submit">提交</n-button>
+          </n-space>
+        </template>
+      </n-card>
+    </n-modal>
+  </div>
 </template>
 
 <script lang="ts" setup>

@@ -1,63 +1,65 @@
 <template>
-  <n-space>
-    <n-spin :show="companyLoading">
-      <n-card hoverable style="min-height: 500px" title="请选择公司:" :segmented="{
-        content: true,
-      }">
-        <n-space vertical>
-          <n-input v-model:value="companyPattern" placeholder="搜索" />
-          <n-tree block-line :pattern="companyPattern" :data="companyData" key-field="id" label-field="name"
-            children-field="items" :node-props="handlerCompany" />
-        </n-space>
+  <div>
+    <n-space>
+      <n-spin :show="companyLoading">
+        <n-card hoverable style="min-height: 500px" title="请选择公司:" :segmented="{
+          content: true,
+        }">
+          <n-space vertical>
+            <n-input v-model:value="companyPattern" placeholder="搜索" />
+            <n-tree block-line :pattern="companyPattern" :data="companyData" key-field="id" label-field="name"
+              children-field="items" :node-props="handlerCompany" />
+          </n-space>
+        </n-card>
+      </n-spin>
+      <n-data-table remote children-key="items" :single-line="false" :columns="columns" :data="deptData"
+        :loading="deptLoading" :row-key="(row: deptInfo) => row.id" />
+    </n-space>
+    <n-modal v-model:show="modal" :mask-closable="false">
+      <n-card :title="model.id ? '编辑部门' : '新增部门'" style="width: 600px" :segmented="{ content: true }">
+        <n-form ref="formRef" :model="model" :rules="rules" label-placement="left" label-width="auto">
+          <n-form-item label="部门简称" path="simpleName">
+            <n-input placeholder="请输入请输入部门简称" v-model:value="model.simpleName" />
+          </n-form-item>
+          <n-form-item label="部门全称" path="fullName">
+            <n-input placeholder="请输入请输入部门全称" v-model:value="model.fullName" />
+          </n-form-item>
+          <n-form-item label="是否启用" path="status">
+            <n-radio-group v-model:value="model.status">
+              <n-radio :value="1">启用</n-radio>
+              <n-radio :value="0">禁用</n-radio>
+            </n-radio-group>
+          </n-form-item>
+          <n-form-item label="排序" path="ordinal">
+            <n-input-number :min="0" v-model:value="model.ordinal" placeholder="排序" />
+          </n-form-item>
+          <n-form-item label="所属公司" path="companyId">
+            <n-tree-select placeholder="请选择所属公司" key-field="id" label-field="name" children-field="items"
+              :options="companyData" clearable v-model:value="model.companyId"
+              @update:value="(value: number) => getDept(value)" />
+          </n-form-item>
+          <n-form-item label="所属部门" path="deptId">
+            <n-tree-select placeholder="请选择所属部门/顶级部门无需选择" key-field="id" label-field="fullName" children-field="items"
+              :options="deptOptions" clearable v-model:value="model.pid" />
+          </n-form-item>
+          <n-form-item label="备注" path="tips">
+            <n-input type="textarea" placeholder="备注" v-model:value="model.tips"></n-input>
+          </n-form-item>
+        </n-form>
+        <template #action>
+          <n-space>
+            <n-button @click="modal = false">取消</n-button>
+            <n-button type="info" :loading="loading" @click="submit">提交</n-button>
+          </n-space>
+        </template>
       </n-card>
-    </n-spin>
-    <n-data-table remote children-key="items" :single-line="false" :columns="columns" :data="deptData"
-      :loading="deptLoading" :row-key="(row: deptInfo) => row.id" />
-  </n-space>
-  <n-modal v-model:show="modal" :mask-closable="false">
-    <n-card :title="model.id ? '编辑部门' : '新增部门'" style="width: 600px" :segmented="{ content: true }">
-      <n-form ref="formRef" :model="model" :rules="rules" label-placement="left" label-width="auto">
-        <n-form-item label="部门简称" path="simpleName">
-          <n-input placeholder="请输入请输入部门简称" v-model:value="model.simpleName" />
-        </n-form-item>
-        <n-form-item label="部门全称" path="fullName">
-          <n-input placeholder="请输入请输入部门全称" v-model:value="model.fullName" />
-        </n-form-item>
-        <n-form-item label="是否启用" path="status">
-          <n-radio-group v-model:value="model.status">
-            <n-radio :value="1">启用</n-radio>
-            <n-radio :value="0">禁用</n-radio>
-          </n-radio-group>
-        </n-form-item>
-        <n-form-item label="排序" path="ordinal">
-          <n-input-number :min="0" v-model:value="model.ordinal" placeholder="排序" />
-        </n-form-item>
-        <n-form-item label="所属公司" path="companyId">
-          <n-tree-select placeholder="请选择所属公司" key-field="id" label-field="name" children-field="items"
-            :options="companyData" clearable v-model:value="model.companyId"
-            @update:value="(value: number) => getDept(value)" />
-        </n-form-item>
-        <n-form-item label="所属部门" path="deptId">
-          <n-tree-select placeholder="请选择所属部门/顶级部门无需选择" key-field="id" label-field="fullName" children-field="items"
-            :options="deptOptions" clearable v-model:value="model.pid" />
-        </n-form-item>
-        <n-form-item label="备注" path="tips">
-          <n-input type="textarea" placeholder="备注" v-model:value="model.tips"></n-input>
-        </n-form-item>
-      </n-form>
-      <template #action>
-        <n-space>
-          <n-button @click="modal = false">取消</n-button>
-          <n-button type="info" :loading="loading" @click="submit">提交</n-button>
-        </n-space>
-      </template>
-    </n-card>
-  </n-modal>
+    </n-modal>
+  </div>
 </template>
 
 <script lang="ts" setup>
 defineOptions({
-  name: "/deptment"
+  name: "/dept"
 })
 import { type companyInfo, companyList } from "@/api/usr/company";
 import { Dept, type deptInfo, deptList, deptSave, deptDel } from "@/api/usr/dept";

@@ -17,13 +17,26 @@ export const useAppStore = defineStore('app', {
     companyName: '',
     isLogin: false,
     btnUrl: [] as string[],
-    
+
     cachePages: new Set() as Set<string>,
     currPage: '',
     pathToChn: new Map([
       ['/home', '首页']
     ]),
-    menuOptions: [] as any[],
+    menuOptions: [{
+      label: () =>
+        h(
+          RouterLink,
+          {
+            to: {
+              path: '/home'
+            }
+          },
+          { default: () => '首页' }
+        ),
+      icon: () => h(Icon, { icon: 'mdi-home'}),
+      url: '/home',
+    }] as any[],
     collapsed: true
   }),
   getters: {
@@ -61,8 +74,10 @@ export const useAppStore = defineStore('app', {
     },
     delCachePage(path: string) {
       if (this.cachePages.size === 1) {
-        this.cachePages.delete(path)
-        router.push('/home')
+        if (path !== "/home") {
+          this.cachePages.delete(path)
+          router.push('/home')
+        }
         return
       }
       if (path === this.currPage) {
@@ -90,7 +105,7 @@ export const useAppStore = defineStore('app', {
           const btnUrl = treeFilterBtn(res.data.menuTrees, null, [])?.map(item => item.url)
           this.btnUrl = btnUrl as string[]
           Session.set('btnUrl', btnUrl)
-          this.menuOptions = res.data.menuTrees
+          this.menuOptions = [...this.menuOptions, ...res.data.menuTrees]
           this.isLogin = true
           this.collapsed = false
           resolve(1)
@@ -127,7 +142,7 @@ const treeFilterBtn = (list: menuType[], parentNode: menuType | null, recordBtn?
       }
       const iconTxt = item.icon
       //@ts-ignore
-      item.icon = ()=> h(Icon, { icon: iconTxt})
+      item.icon = () => h(Icon, { icon: iconTxt })
       treeFilterBtn(item.menuTree!, item, recordBtn)
     } else {
       recordBtn?.push(...list)
