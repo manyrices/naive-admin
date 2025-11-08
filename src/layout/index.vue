@@ -34,7 +34,7 @@
                 <n-tabs type="card" v-model:value="currPage" closable tab-style="min-width: 80px;"
                     @update:value="(name: any) => useApp.changePage(name)"
                     @close="(name: any) => useApp.delCachePage(name)">
-                    <n-tab-pane style="padding: 0;" v-for="item in useApp.cachePages" :name="item"
+                    <n-tab-pane style="padding: 0;" v-for="item in Array.from(useApp.cachePages).reverse()" :name="item"
                         :tab="useApp.pathToChn.get(item)"></n-tab-pane>
                 </n-tabs>
             </n-layout-header>

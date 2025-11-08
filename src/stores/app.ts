@@ -34,7 +34,7 @@ export const useAppStore = defineStore('app', {
           },
           { default: () => '首页' }
         ),
-      icon: () => h(Icon, { icon: 'mdi-home'}),
+      icon: () => h(Icon, { icon: 'mdi-home' }),
       url: '/home',
     }] as any[],
     collapsed: true
@@ -102,7 +102,7 @@ export const useAppStore = defineStore('app', {
         userInfos().then(res => {
           const { name, account, companyName } = res.data
           Object.assign(this, { name, account, companyName })
-          const btnUrl = treeFilterBtn(res.data.menuTrees, null, [])?.map(item => item.url)
+          const btnUrl = treeFilterBtn(res.data.menuTrees, [])?.map(item => item.url)
           this.btnUrl = btnUrl as string[]
           Session.set('btnUrl', btnUrl)
           this.menuOptions = [...this.menuOptions, ...res.data.menuTrees]
@@ -121,13 +121,11 @@ export const useAppStore = defineStore('app', {
     }
   }
 })
-
-const treeFilterBtn = (list: menuType[], parentNode: menuType | null, recordBtn?: menuType[]) => {
+const treeFilterBtn = (list: menuType[], recordBtn?: menuType[]) => {
   for (let item of list) {
     if (item.isMenu) {
-      if (item.levels === 1) {
-        item.label = item.name
-      } else {
+      useAppStore().pathToChn.set(item.url, item.name)
+      if (item.menuTree?.every(item => item.isMenu === false)) {
         item.label = () =>
           h(
             RouterLink,
@@ -138,17 +136,19 @@ const treeFilterBtn = (list: menuType[], parentNode: menuType | null, recordBtn?
             },
             { default: () => item.name }
           )
-        useAppStore().pathToChn.set(item.url, item.name)
+        const iconTxt = item.icon
+        //@ts-ignore
+        item.icon = () => h(Icon, { icon: iconTxt })
+        recordBtn?.push(...item.menuTree)
+        //@ts-ignore
+        delete item.menuTree
+      } else {
+        item.label = item.name
+        const iconTxt = item.icon
+        //@ts-ignore
+        item.icon = () => h(Icon, { icon: iconTxt })
+        treeFilterBtn(item.menuTree!, recordBtn)
       }
-      const iconTxt = item.icon
-      //@ts-ignore
-      item.icon = () => h(Icon, { icon: iconTxt })
-      treeFilterBtn(item.menuTree!, item, recordBtn)
-    } else {
-      recordBtn?.push(...list)
-      //@ts-ignore
-      delete parentNode.menuTree
-      break
     }
   }
   return recordBtn
