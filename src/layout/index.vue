@@ -47,7 +47,9 @@
                     </Transition>
                 </router-view>
             </n-layout-content>
-            <n-layout-footer position="absolute">成府路</n-layout-footer>
+            <!-- <n-layout-footer style="background-color: #FAFAFC;text-align: right;padding: 5px;" position="absolute">
+                <span style="color: rgb(205 205 205);">Copyright ©广州辰航信息科技有限公司, All Rights Reserved.</span>
+            </n-layout-footer> -->
         </n-layout>
     </n-layout>
     <resetPwd :visible="visible" @closeModal="visible = false" />
@@ -91,7 +93,11 @@ const handleSelect = (key: string | number) => {
 }
 
 </script>
-
+<style>
+.n-tabs-pad {
+    background-color: #f7f7f7;
+}
+</style>
 <style lang="scss" scoped>
 .user-center {
     display: flex;

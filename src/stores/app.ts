@@ -16,7 +16,6 @@ export const useAppStore = defineStore('app', {
     account: '',
     companyName: '',
     isLogin: false,
-    btnUrl: [] as string[],
 
     cachePages: new Set() as Set<string>,
     currPage: '',
@@ -41,7 +40,7 @@ export const useAppStore = defineStore('app', {
   }),
   getters: {
     getBtnUrl(state) {
-      return state.btnUrl || Session.get('btnUrl')
+      return Session.get('btnUrl')
     }
   },
   actions: {
@@ -49,6 +48,7 @@ export const useAppStore = defineStore('app', {
       this.isLogin = false
       this.token = ''
       Session.remove(this.tokenkey)
+      Session.remove('btnUrl')
       location.reload()
     },
     renderLogin(model: loginType) {
@@ -103,7 +103,6 @@ export const useAppStore = defineStore('app', {
           const { name, account, companyName } = res.data
           Object.assign(this, { name, account, companyName })
           const btnUrl = treeFilterBtn(res.data.menuTrees, [])?.map(item => item.url)
-          this.btnUrl = btnUrl as string[]
           Session.set('btnUrl', btnUrl)
           this.menuOptions = [...this.menuOptions, ...res.data.menuTrees]
           this.isLogin = true
@@ -115,9 +114,6 @@ export const useAppStore = defineStore('app', {
           NextLoading.done()
         })
       })
-      // const token = this.token || Session.get(this.tokenkey)
-      // if (token) {
-      // }
     }
   }
 })

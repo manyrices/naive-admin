@@ -7,7 +7,7 @@
                         <n-input placeholder="账号" v-model:value="formValue.loginID">
                             <template #prefix>
                                 <n-icon>
-                                    <Icon icon="mdi-light:home" />
+                                    <Icon icon="mdi:account" />
                                 </n-icon>
                             </template>
                         </n-input>
