@@ -16,6 +16,7 @@ export function signIn(data: loginType) {
 }
 
 export type menuType = {
+    blocPermission?: boolean;
     label?: any,
     levels: number
     code: string,

@@ -46,3 +46,10 @@ export function companyDel(companyid: number) {
     params: { companyid }
   })
 }
+
+export function companyListbyUser() {
+  return request({
+    url: '/company/hclist',
+    method: 'get'
+  })
+}

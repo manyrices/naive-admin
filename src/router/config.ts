@@ -6,6 +6,7 @@ import Employee from "@/views/usr/employee.vue";
 import Menu from "@/views/usr/menu.vue";
 import Post from "@/views/usr/post.vue";
 import User from "@/views/usr/user.vue";
+import GoodsType from "@/views/whse/goodsType.vue";
 import Wmsgoods from "@/views/whse/wmsgoods.vue";
 
 export default [
@@ -21,5 +22,6 @@ export default [
     { path: '/user', component: User },
     // whse
     { path: '/wmsgoods', component: Wmsgoods },
+    { path: '/goodstype', component: GoodsType },
 
   ]

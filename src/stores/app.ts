@@ -44,11 +44,16 @@ export const useAppStore = defineStore('app', {
     }
   },
   actions: {
+    hasBlocUrl(url: string) {
+      const blocList :string[] = Session.get('blocUrl')
+      return blocList.some(item => item === url)
+    },
     logout() {
       this.isLogin = false
       this.token = ''
       Session.remove(this.tokenkey)
       Session.remove('btnUrl')
+      Session.remove('blocUrl')
       location.reload()
     },
     renderLogin(model: loginType) {
@@ -102,8 +107,9 @@ export const useAppStore = defineStore('app', {
         userInfos().then(res => {
           const { name, account, companyName } = res.data
           Object.assign(this, { name, account, companyName })
-          const btnUrl = treeFilterBtn(res.data.menuTrees, [])?.map(item => item.url)
-          Session.set('btnUrl', btnUrl)
+          const {recordBtn, blocBtn} = treeFilterBtn(res.data.menuTrees, [], [])
+          Session.set('btnUrl', recordBtn)
+          Session.set('blocUrl', blocBtn)
           this.menuOptions = [...this.menuOptions, ...res.data.menuTrees]
           this.isLogin = true
           this.collapsed = false
@@ -117,8 +123,9 @@ export const useAppStore = defineStore('app', {
     }
   }
 })
-const treeFilterBtn = (list: menuType[], recordBtn?: menuType[]) => {
+const treeFilterBtn = (list: menuType[], recordBtn: string[], blocBtn: string[]) => {
   for (let item of list) {
+    item.blocPermission ?? blocBtn.push(item.url)
     if (item.isMenu) {
       useAppStore().pathToChn.set(item.url, item.name)
       if (item.menuTree?.every(item => item.isMenu === false)) {
@@ -135,7 +142,7 @@ const treeFilterBtn = (list: menuType[], recordBtn?: menuType[]) => {
         const iconTxt = item.icon
         //@ts-ignore
         item.icon = () => h(Icon, { icon: iconTxt })
-        recordBtn?.push(...item.menuTree)
+        recordBtn?.push(...item.menuTree.map(item=> item.url))
         //@ts-ignore
         delete item.menuTree
       } else {
@@ -143,9 +150,9 @@ const treeFilterBtn = (list: menuType[], recordBtn?: menuType[]) => {
         const iconTxt = item.icon
         //@ts-ignore
         item.icon = () => h(Icon, { icon: iconTxt })
-        treeFilterBtn(item.menuTree!, recordBtn)
+        treeFilterBtn(item.menuTree!, recordBtn, blocBtn)
       }
     }
   }
-  return recordBtn
+  return {recordBtn, blocBtn}
 }

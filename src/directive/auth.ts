@@ -1,5 +1,4 @@
 import { useAppStore } from "@/stores/app";
-import { Session } from "@/utils/storage";
 import type { App } from "vue";
 
 /**
@@ -9,8 +8,15 @@ import type { App } from "vue";
  * @directive 多个权限验证，全部满足则显示（v-auth-all="[xxx,xxx]"）
  */
 
-
 export function authDirective(app: App) {
+  app.directive('auth-bloc', {
+    mounted(el, binding) {
+      const hasPermission = useAppStore().hasBlocUrl(binding.value)
+      if (!hasPermission) {
+        el.parentNode.removeChild(el)
+      }
+    }
+  })
   app.directive('auth', {
     mounted(el, binding) {
       const btnUrl = useAppStore().getBtnUrl
