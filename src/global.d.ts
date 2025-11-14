@@ -12,3 +12,13 @@ interface Window {
         warning: DialogApiInjection;
     };
 }
+
+interface paginationType {
+    page?: number;
+    pageIndex?: number;
+    pageSize?: number;
+    pageSizes?: number[];
+    onChange? : Function;
+    onUpdatePageSize? : Function;
+    itemCount? : 0;
+}
