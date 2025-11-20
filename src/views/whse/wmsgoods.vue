@@ -137,7 +137,7 @@ onMounted(() => {
 // model
 const openModal = () => {
     visible.value = true
-    model.value = {company: 0}
+    model.value = {}
     searchSteelMill({ company: model.value.company, pageSize: 1000 })
     searchSteelProdOptions()
     companyListbyUser().then(res => {
@@ -146,9 +146,7 @@ const openModal = () => {
 }
 const validform = useTemplateRef('validform')
 const visible = ref(false)
-const model = ref<goodsInfo>({
-    company: 0
-})
+const model = ref<goodsInfo>({})
 const companyOption = ref([])
 const rules = {
     steelMill: { required: true, message: '请选择钢厂'},
@@ -163,7 +161,8 @@ const addModel = (e: MouseEvent) => {
     validform.value.validate((errors: any)=> {
         if (!errors) {
             loading.value = true
-            addWmsgoods(model).then(()=> {
+            model.value.length = '' + model.value.length
+            addWmsgoods(model.value).then(()=> {
                 window.$message.success('提交成功')
                 visible.value = false
                 fetchData()

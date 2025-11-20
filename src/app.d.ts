@@ -31,3 +31,39 @@ interface wmsgoodsReqType {
     specs?: string;
     density?: number;
   }
+
+  interface goodsType {
+    id?: number;
+    code?: string;
+    name?: string;
+    steel?: boolean;
+    processing?: boolean;
+    company?: number;
+    ordinal?: number;
+  }
+
+  interface steelProduct {
+    id?: number;
+    name?: string;
+    code?: string;
+    density?: number;
+    company?: number;
+  }
+
+  interface steelGrade {
+    id?: number;
+    productId?: number;
+    code?: string;
+    name?: string;
+    uses?: string;
+    company?: number;
+  }
+
+  interface steelMill {
+    id?: number;
+    name?: string;
+    simpleName?: string;
+    code?: string;
+    company?: number;
+  }
+  

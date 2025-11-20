@@ -8,6 +8,14 @@ export function getSteelmillList(data: any = {pageSize: 100}) {
   })
 }
 
+export function saveSteelmill(data: any) {
+  let str = data.id? '/edit': '/add'
+  return request({
+    url: '/steelmill' + str,
+    method: 'post',
+    data
+  })
+}
 export function addSteelmill(data: any) {
   return request({
     url: '/steelmill/add',

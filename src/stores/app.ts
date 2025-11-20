@@ -125,7 +125,6 @@ export const useAppStore = defineStore('app', {
 })
 const treeFilterBtn = (list: menuType[], recordBtn: string[], blocBtn: string[]) => {
   for (let item of list) {
-    item.blocPermission ?? blocBtn.push(item.url)
     if (item.isMenu) {
       useAppStore().pathToChn.set(item.url, item.name)
       if (item.menuTree?.every(item => item.isMenu === false)) {
@@ -143,6 +142,8 @@ const treeFilterBtn = (list: menuType[], recordBtn: string[], blocBtn: string[])
         //@ts-ignore
         item.icon = () => h(Icon, { icon: iconTxt })
         recordBtn?.push(...item.menuTree.map(item=> item.url))
+
+        blocBtn.push(...item.menuTree.filter(item=> item.blocPermission).map(item=> item.url))
         //@ts-ignore
         delete item.menuTree
       } else {

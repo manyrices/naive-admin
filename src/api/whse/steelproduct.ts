@@ -8,6 +8,15 @@ export function getSteelproductList(data: any) {
   })
 }
 
+export function saveSteelproduct(data: any) {
+  let str = data.id? '/edit': '/add'
+  return request({
+    url: '/steelproduct'+ str,
+    method: 'post',
+    data
+  })
+}
+
 export function addSteelproduct(data: any) {
   return request({
     url: '/steelproduct/add',

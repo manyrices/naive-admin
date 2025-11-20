@@ -13,6 +13,14 @@ export function getSteelgradeList(data: any = {
   })
 }
 
+export function saveSteelgrade(data: any) {
+  let str = data.id? '/edit': '/add'
+  return request({
+    url: '/steelgrade' + str,
+    method: 'post',
+    data
+  })
+}
 export function addSteelgrade(data: any) {
   return request({
     url: '/steelgrade/add',

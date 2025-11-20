@@ -7,6 +7,9 @@ import Menu from "@/views/usr/menu.vue";
 import Post from "@/views/usr/post.vue";
 import User from "@/views/usr/user.vue";
 import GoodsType from "@/views/whse/goodsType.vue";
+import Steelgrade from "@/views/whse/steelgrade.vue";
+import Steelmill from "@/views/whse/steelmill.vue";
+import SteelProduct from "@/views/whse/steelProduct.vue";
 import Wmsgoods from "@/views/whse/wmsgoods.vue";
 
 export default [
@@ -23,5 +26,8 @@ export default [
     // whse
     { path: '/wmsgoods', component: Wmsgoods },
     { path: '/goodstype', component: GoodsType },
+    { path: '/steelproduct', component: SteelProduct },
+    { path: '/steelmill', component: Steelmill },
+    { path: '/steelgrade', component: Steelgrade },
 
   ]
