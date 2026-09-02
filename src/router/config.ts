@@ -9,7 +9,7 @@ import User from "@/views/usr/user.vue";
 import GoodsType from "@/views/whse/goodsType.vue";
 import Steelgrade from "@/views/whse/steelgrade.vue";
 import Steelmill from "@/views/whse/steelmill.vue";
-import SteelProduct from "@/views/whse/steelProduct.vue";
+import SteelProduct from "@/views/whse/steelproduct.vue";
 import Wmsgoods from "@/views/whse/wmsgoods.vue";
 
 export default [
