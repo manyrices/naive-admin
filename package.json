@@ -16,9 +16,11 @@
   },
   "devDependencies": {
     "@iconify/vue": "^5.0.0",
+    "@types/mockjs": "^1.0.10",
     "@types/node": "^24.6.0",
     "@vitejs/plugin-vue": "^6.0.1",
     "@vue/tsconfig": "^0.8.1",
+    "mockjs": "^1.1.0",
     "naive-ui": "^2.43.1",
     "sass-embedded": "^1.93.3",
     "typescript": "~5.9.3",
