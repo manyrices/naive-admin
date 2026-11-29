@@ -41,6 +41,9 @@ export const useAppStore = defineStore('app', {
   getters: {
     getBtnUrl(state) {
       return Session.get('btnUrl')
+    },
+    pagesArray(state) {
+      return Array.from(state.cachePages)
     }
   },
   actions: {
@@ -66,6 +69,22 @@ export const useAppStore = defineStore('app', {
         Session.set(this.tokenkey, this.token)
         router.push('/home')
       })
+    },
+    delOthersPage(path: string) {
+      this.changePage(path)
+      this.cachePages = new Set([...this.cachePages].filter(v => v === path))
+    },
+    delRightSidePage(path: string) {
+      const index = this.pagesArray.findIndex(v => v === path)
+      const result = index != -1 ? this.pagesArray.slice(index): [];
+      if (!result.includes(this.currPage)) {
+        this.changePage(path)
+      }
+      this.cachePages = new Set([...result])
+    },
+    delAllPage() {
+      this.cachePages.clear()
+      this.changePage('/home')
     },
     changePage(path: string) {
       this.currPage = path

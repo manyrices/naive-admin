@@ -38,8 +38,8 @@ import type { loginType } from '@/api/usr/usr';
 import { useAppStore } from '@/stores/app';
 import { reactive, ref, useTemplateRef } from 'vue';
 const formValue: loginType = reactive({
-    loginID: '',
-    password: ''
+    loginID: 'admin',
+    password: '123456'
 })
 
 const rules = {
